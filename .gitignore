@@ -1,0 +1,27 @@
+# OS
+.DS_Store
+
+# Local tooling / config
+.claude/
+notion_config.json
+
+# Python envs
+venv/
+venv2/
+venv_py311/
+__pycache__/
+*.pyc
+
+# Generated schedule (contains real video titles/paths) — keep local
+upload_schedule.json
+
+# Runtime + debug artifacts (UI dumps, screenshots, logs, metadata)
+logs/
+*.xml
+*.png
+*.jpg
+*.jpeg
+*.mp4
+*.csv
+*.log
+*.txt
