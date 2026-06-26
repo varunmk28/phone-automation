@@ -37,8 +37,10 @@ def record_result(video, title, status):
     data.append({"timestamp": ts, "video": video, "title": title, "status": status})
     json.dump(data, open(json_path, "w"), indent=2, ensure_ascii=False)
 
-DEFAULT_BASE = ("/sdcard/Download/VideoQueue" if yt.IS_TERMUX
-                else os.path.expanduser("~/VideoQueue"))
+# Override with the VIDEO_DIR env var; otherwise default to a generic queue dir.
+DEFAULT_BASE = os.environ.get("VIDEO_DIR") or (
+    "/sdcard/Download/VideoQueue" if yt.IS_TERMUX
+    else os.path.expanduser("~/VideoQueue"))
 
 
 def read_meta(csv_path, video_name):

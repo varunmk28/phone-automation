@@ -21,10 +21,10 @@ from datetime import datetime, timedelta
 HERE = os.path.dirname(os.path.abspath(__file__))
 IS_TERMUX = "TERMUX_VERSION" in os.environ or os.path.exists("/data/data/com.termux")
 
-if IS_TERMUX:
-    VIDEO_DIR = "/sdcard/Download/VideoQueue"
-else:
-    VIDEO_DIR = os.path.expanduser("~/VideoQueue")
+# Override with the VIDEO_DIR env var; otherwise default to a generic queue dir.
+VIDEO_DIR = os.environ.get("VIDEO_DIR") or (
+    "/sdcard/Download/VideoQueue" if IS_TERMUX
+    else os.path.expanduser("~/VideoQueue"))
 
 CSV_PATH = os.path.join(VIDEO_DIR, "22-05-2026-youtube-metadata.csv")
 OUTPUT_PATH = os.path.join(HERE, "upload_schedule.json")
